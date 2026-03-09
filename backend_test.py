@@ -371,8 +371,11 @@ class MilkMarketplaceAPITester:
         
         result2 = self.make_request("POST", "/products", product_data2, token=self.tokens["vendor"])
         if result2["success"]:
-            self.products["paneer"] = result2["data"]
-            self.log(f"✅ Second product created: {result2['data']['name']}")
+            product2 = result2["data"]
+            product2_id = product2.get("id") or product2.get("_id")
+            product2["id"] = product2_id
+            self.products["paneer"] = product2
+            self.log(f"✅ Second product created: {product2['name']}")
         
         return True
     
