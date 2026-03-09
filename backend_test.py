@@ -234,12 +234,16 @@ class MilkMarketplaceAPITester:
             return False
             
         shop = result["data"]
-        if "id" not in shop:
+        # Handle both 'id' and '_id' fields
+        shop_id = shop.get("id") or shop.get("_id")
+        if not shop_id:
             self.log(f"❌ No shop ID in response: {shop}", "ERROR")
             return False
             
+        # Normalize the ID field
+        shop["id"] = shop_id
         self.shops["vendor_shop"] = shop
-        self.log(f"✅ Shop created successfully: {shop['name']} (ID: {shop['id']})")
+        self.log(f"✅ Shop created successfully: {shop['name']} (ID: {shop_id})")
         return True
     
     def test_shop_creation_unauthorized(self) -> bool:
