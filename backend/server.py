@@ -299,6 +299,7 @@ async def create_shop(shop: ShopCreate, current_user: dict = Depends(get_current
     shop_dict["created_at"] = datetime.utcnow()
     shop_dict["rating"] = 0.0
     shop_dict["total_reviews"] = 0
+    shop_dict["is_approved"] = False  # Requires admin approval
     
     result = await db.shops.insert_one(shop_dict)
     shop_dict["_id"] = str(result.inserted_id)
