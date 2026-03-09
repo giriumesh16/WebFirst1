@@ -347,12 +347,16 @@ class MilkMarketplaceAPITester:
             return False
             
         product = result["data"]
-        if "id" not in product:
+        # Handle both 'id' and '_id' fields
+        product_id = product.get("id") or product.get("_id")
+        if not product_id:
             self.log(f"❌ No product ID in response: {product}", "ERROR")
             return False
             
+        # Normalize the ID field
+        product["id"] = product_id
         self.products["milk"] = product
-        self.log(f"✅ Product created successfully: {product['name']} (ID: {product['id']})")
+        self.log(f"✅ Product created successfully: {product['name']} (ID: {product_id})")
         
         # Create another product
         product_data2 = {
