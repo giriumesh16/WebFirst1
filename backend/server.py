@@ -294,6 +294,7 @@ async def create_shop(shop: ShopCreate, current_user: dict = Depends(get_current
         raise HTTPException(status_code=403, detail="Only vendors can create shops")
     
     shop_dict = shop.dict()
+    # Override vendor_id with authenticated user's ID
     shop_dict["vendor_id"] = current_user["_id"]
     shop_dict["created_at"] = datetime.utcnow()
     shop_dict["rating"] = 0.0
