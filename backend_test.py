@@ -465,12 +465,16 @@ class MilkMarketplaceAPITester:
             return False
             
         order = result["data"]
-        if "id" not in order:
+        # Handle both 'id' and '_id' fields
+        order_id = order.get("id") or order.get("_id")
+        if not order_id:
             self.log(f"❌ No order ID in response: {order}", "ERROR")
             return False
             
+        # Normalize the ID field
+        order["id"] = order_id
         self.orders["customer_order"] = order
-        self.log(f"✅ Order created successfully: {order['order_number']} (ID: {order['id']})")
+        self.log(f"✅ Order created successfully: {order['order_number']} (ID: {order_id})")
         return True
     
     def test_order_listing(self) -> bool:
