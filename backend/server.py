@@ -92,6 +92,8 @@ class ShopBase(BaseModel):
 
 class Shop(ShopBase):
     id: Optional[str] = Field(None, alias="_id")
+    vendor_id: str
+    is_approved: bool = False
     rating: float = 0.0
     total_reviews: int = 0
     created_at: datetime = Field(default_factory=datetime.utcnow)
