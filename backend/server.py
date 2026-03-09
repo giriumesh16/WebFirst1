@@ -84,13 +84,11 @@ class ShopBase(BaseModel):
     description: Optional[str] = None
     address: str
     location: ShopLocation
-    vendor_id: str
     phone: str
     opening_hours: Optional[str] = "6:00 AM - 9:00 PM"
     delivery_radius: float = 5.0  # in km
     photos: List[str] = []  # base64 images
     is_active: bool = True
-    is_approved: bool = False
 
 class Shop(ShopBase):
     id: Optional[str] = Field(None, alias="_id")
